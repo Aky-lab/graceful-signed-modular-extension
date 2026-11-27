@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\author{Aky-lab}
+\date{Research draft, 27 November 2026}
+\title{A forced signed modular extension at a prescribed leaf parent}
+\begin{document}\maketitle
+\begin{abstract}
+Fix a graceful labeling of a tree and prescribe the parent of one new
+leaf. After shifting the old ranks up one, a unique assignment of signs
+up to simultaneous negation gives every unsigned modular edge length
+once, with the leaf at zero. The switched edges are read from one
+increasing path. At prime modulus we characterize exactly when an affine
+change followed by taking absolute residues gives an ordinary graceful
+labeling, and exhibit a prescribed parent for which every donor order
+fails this final test.
+\end{abstract}
+
+\section{A leaf extension with prescribed absolute ranks}
+An ordinary graceful labeling on $m$ edges uses vertex labels
+$0,\ldots,m$ and edge differences $1,\ldots,m$, each once.
+Write $N=2m+1$ and $[r]=\min(r\bmod N,(-r)\bmod N)$.
+A $\rho$-labeling in the sense of Rosa uses distinct residues modulo
+$N$ and realizes each length $[r]=1,\ldots,m$ once \cite{rosa}.
+Our extension prescribes the absolute residue at every vertex. In
+particular its image contains zero and one of each pair $\{i,-i\}$.
+We call such an image a signed transversal.
+
+\begin{theorem}
+Let $H$ be a tree with a graceful labeling $f$ onto $0,\ldots,m-1$,
+$m\ge1$. Attach a new leaf $z$ to any vertex $p$. Assign $z$ residue
+zero and each old vertex $v$ residue $\epsilon_v(f(v)+1)$ modulo $N$.
+Exactly two sign assignments give a $\rho$-labeling, and they are
+simultaneous negatives.
+\end{theorem}
+\begin{proof}
+Let $x<y$ be the shifted ranks of the unique old edge of length $d$.
+Equal signs keep $d$; opposite signs give
+\[
+ A(d)=[x+y]=d+\min(2x,N-2y)>d.
+\]
+Draw the arcs $d\to A(d)$ on $1,\ldots,m$. Every $d<m$ has one
+successor, so every path ends at $m$. The new edge supplies $q=f(p)+1$.
+Switch the endpoint sign relation precisely on the path $q\to m$:
+the first switch frees $q$, each later switch frees the length just
+introduced, and the last supplies $m$. The empty path suffices for
+$q=m$. Uniqueness follows by comparing with any other choice: at the
+least length whose switch differs, all incoming switches and the new
+edge agree, so its final multiplicity cannot agree. Since $H$ is a
+tree, specifying all endpoint sign relations determines all vertex signs
+once the sign at one vertex is chosen. The absolute residues ensure
+injectivity independently of the switches.
+\end{proof}
+
+For example take the path with ranks $(0,2,1)$ and attach the new leaf
+to the vertex of rank zero. The shifted path is $(1,3,2)$ modulo seven.
+Here $1\to2\to3$ switches both old edges, giving the signed path
+$(1,-3,2)$. Its lengths are $3,2$, and the new leaf supplies $1$.
+
+\section{Returning to ordinary differences}
+Write $S=\{0\}\cup A$ for the constructed image. By a rectification we
+mean that, for some unit $u$ and center $c$ modulo $N$, replacing every
+residue $x$ by $[u(x-c)]$ gives an ordinary graceful labeling of the
+same tree.
+
+\begin{theorem}
+At prime $N$, rectification is possible exactly when
+$A=a\{1,\ldots,m\}$ for a nonzero residue $a$. Equivalently, the
+sumset $A+A$ omits a nonzero residue. Its only possible nonzero
+omission is $a=(\sum_{x\in A}x)/(m(m+1)/2)$ in the prime field.
+\end{theorem}
+\begin{proof}
+First take $c=0$. Multiplication by $u$ permutes the modular lengths.
+Folding can only shorten an edge, by the triangle inequality for
+distance from zero on the residue cycle. For endpoints on opposite
+sides with positive radii $x<y$, strict shortening follows from
+$[x+y]>y-x$. Ordinary gracefulness would preserve the total length
+$m(m+1)/2$, so no old edge can shorten. Connectedness of $H$ forces
+all its vertices to lie on one side. Thus $A$ is a dilation of
+$\{1,\ldots,m\}$. Conversely, undoing such a dilation puts every
+vertex in $[0,m]$ and preserves the full palette.
+
+For $c\ne0$, injectivity requires $S$ to contain $c$ and one point
+from each nontrivial pair under $x\mapsto 2c-x$. It already has the
+same property for $x\mapsto-x$. The union of the two sets of pairs is
+the path with successive vertices
+$0,2c,-2c,4c,-4c,\ldots,2mc,-2mc=c$:
+they are distinct since $N$ is prime. Membership alternates on the
+path, starting with zero selected. Hence
+$S=\{-2ci:0\le i\le m\}$, again a dilated interval.
+
+If $a\ne0$ is omitted by $A+A$, every $x\in A$ has $a-x\notin A$.
+The transversal property gives $x-a\in A\cup\{0\}$. In the cyclic
+order $0,a,2a,\ldots$, every selected point thus requires all its
+predecessors back to zero. Cardinality forces the first $m$ nonzero
+points. Conversely their pair sums have indices from $2$ to $2m$,
+omitting index one. Summing the progression gives the candidate $a$;
+the denominator is nonzero modulo $2m+1$.
+\end{proof}
+
+\begin{corollary}
+At prime modulus, if one may choose the graceful order of $H$, a
+rectifiable extension exists precisely when $p$ can receive an extreme
+rank in a graceful order of $H$.
+\end{corollary}
+\begin{proof}
+Inverse dilation yields an ordinary graceful labeling with $z$ at zero.
+Only its neighbor can supply length $m$, so $p$ has rank $m$.
+Delete $z$ and subtract one. Conversely, complement an extreme-parent
+order to put $p$ at $m-1$ if needed; then $q=m$ and no switch occurs.
+\end{proof}
+
+For a concrete failure take the six-vertex tree with edges
+$01,02,13,24,25$ and prescribe vertex 0 as parent. The rank row
+$(1,3,5,4,0,2)$ is graceful. Suppose by complementation that the
+prescribed vertex has extreme rank 5. Its neighbor of rank zero must
+supply length 5. Let $b$ be the rank of its other neighbor and $Y$ the
+ranks of that neighbor's private leaves. Canceling the lengths used
+at zero gives a bijection $x\mapsto |x-b|$ from $Y\cup\{5\}$ to
+$Y\cup\{b\}$. The orbit of 5 must end at $b$ by injectivity. Above
+$b$ it subtracts $b$, and below $b$ it stays below $b$. Thus $b$
+divides 5 and $0<b<5$ gives $b=1$. The orbit requires three private
+leaves ranked $4,3,2$, whereas neither neighbor has three. The modular
+extension therefore exists for every donor labeling at modulus 13,
+and none rectifies by the operations above.
+
+The construction starts from an ordinary graceful donor. Iteration on
+general modular donors would require another extension theorem.
+\begin{thebibliography}{1}
+\bibitem{rosa} A.~Rosa, On certain valuations of the vertices of a
+graph, \emph{Theory of Graphs} (Rome, 1966), Dunod, 1967, 349--355.
+\end{thebibliography}
+\end{document}
