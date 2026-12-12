@@ -4,8 +4,9 @@
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
-\author{Aky-lab}
-\date{Research draft, 27 November 2026}
+\author{Akram Younso\\ \small Project director and contact person, Aky-lab\\
+\small\href{mailto:AkramYounso@protonmail.com}{\texttt{AkramYounso@protonmail.com}}}
+\date{12 December 2026}
 \title{A forced signed modular extension at a prescribed leaf parent}
 \begin{document}\maketitle
 \begin{abstract}
@@ -16,7 +17,7 @@ once, with the leaf at zero. The switched edges are read from one
 increasing path. At prime modulus we characterize exactly when an affine
 change followed by taking absolute residues gives an ordinary graceful
 labeling, and exhibit a prescribed parent for which every donor order
-fails this final test.
+fails this final test. We also give a coset and sign test for arbitrary odd moduli.
 \end{abstract}
 
 \section{A leaf extension with prescribed absolute ranks}
@@ -129,8 +130,36 @@ and none rectifies by the operations above.
 
 The construction starts from an ordinary graceful donor. Iteration on
 general modular donors would require another extension theorem.
+\section{A test at composite moduli}
+There is also a test for a specified nonzero center $c$ at any odd $N$.
+Let $K=\langle c\rangle$ have order $2r+1$. The folded assignment is
+injective for a unit $u$ exactly when
+\[
+ S\cap K=\{-2ic:0\le i\le r\},
+\]
+and, for each pair of opposite nonzero cosets of $K$, the set $S$
+contains one whole coset and none of the other. Indeed the two
+reflections give the preceding alternating path on $K$. Off $K$ their
+composition translates by $2c$, which generates $K$. Membership must be
+constant along each such orbit and opposite on the reflected orbit.
+Conversely these rules select the fixed point $c$ and one point from
+each two-element orbit of reflection about $c$, proving injectivity.
+
+Under these conditions remove the vertex of residue $c$ from the
+extended tree. For a fixed unit $u$, ordinary gracefulness holds exactly
+when the representatives of $u(x-c)$ in $[-m,m]$ have constant sign
+within each remaining component. Indeed edges at the center retain
+their lengths, and every other edge shortens strictly on folding
+exactly when its endpoints have opposite signs. The length sum forbids
+even one shortening. Conversely without shortening the modular spectrum
+is unchanged. Together with the zero-center dilation test this gives a
+finite criterion for all odd moduli without a primality assumption.
+
+\paragraph{Project and research support.}
+Akram Younso directed the project and serves as contact. AI agents developed the arguments and verification code. Codex prepared and checked the manuscript. We welcome support from AI laboratories for model access and computing time to extend the proofs and their formal verification.
+
 \begin{thebibliography}{1}
 \bibitem{rosa} A.~Rosa, On certain valuations of the vertices of a
 graph, \emph{Theory of Graphs} (Rome, 1966), Dunod, 1967, 349--355.
 \end{thebibliography}
-\end{document}
+\smallskip\noindent{\small Manuscript and TeX source licensed under \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.}\end{document}
